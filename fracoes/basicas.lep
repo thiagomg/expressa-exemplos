@@ -1,0 +1,4 @@
+divisivel = funcao(num, div)
+inicio
+    num % div == 0
+fim

@@ -1,0 +1,140 @@
+importe "mmc"
+importe "mdc"
+
+formate_fracao = funcao(f)
+inicio
+    // 2/3
+    se f:denominador == 1
+    inicio
+        formate("{}", f:numerador)
+    fim
+    senao
+    inicio
+        formate("{}/{}", f:numerador, f:denominador)
+    fim
+fim
+
+nova_fracao = funcao(numerador, denominador)
+inicio
+    mapa([
+        :numerador -> numerador,
+        :denominador -> denominador,
+        :_como_texto -> formate_fracao
+    ])
+fim
+
+multiplica = funcao(f1, f2)
+inicio
+    novo_n = f1:numerador * f2:numerador
+    novo_d = f1:denominador * f2:denominador
+    fn = nova_fracao(novo_n, novo_d)    
+    simplifica(fn)
+fim
+
+divide = funcao(f1, f2)
+inicio
+    novo_n = f1:numerador * f2:denominador
+    novo_d = f1:denominador * f2:numerador
+    nova_fracao(novo_n, novo_d)
+    fn = nova_fracao(novo_n, novo_d)    
+    simplifica(fn)
+fim
+
+simplifica = funcao(f)
+inicio   
+    n = f:numerador
+    d = f:denominador
+    
+    div = mdc(n, d)
+
+    novo_n = n / div
+    novo_d = d / div
+    
+    nova_fracao(novo_n, novo_d)
+fim
+
+adiciona = funcao(f1, f2)
+inicio
+    d1 = f1:denominador
+    d2 = f2:denominador
+    novo_d = mmc(d1, d2)
+    
+    novo_n1 = (novo_d / d1) * f1:numerador
+    novo_n2 = (novo_d / d2) * f2:numerador
+    
+    novo_n = novo_n1 + novo_n2
+    fn = nova_fracao(novo_n, novo_d)
+    simplifica(fn)
+fim
+
+subtrai = funcao(f1, f2)
+inicio
+    d1 = f1:denominador
+    d2 = f2:denominador
+    novo_d = mmc(d1, d2)
+    
+    novo_n1 = (novo_d / d1) * f1:numerador
+    novo_n2 = (novo_d / d2) * f2:numerador
+    
+    novo_n = novo_n1 - novo_n2
+    fn = nova_fracao(novo_n, novo_d)
+    simplifica(fn)
+fim
+
+compara = função(f1, f2)
+inicio
+    d1 = f1:denominador
+    d2 = f2:denominador
+    novo_d = mmc(d1, d2)
+    
+    novo_n1 = (novo_d / d1) * f1:numerador
+    novo_n2 = (novo_d / d2) * f2:numerador
+    
+    // -1   0    1
+    // |----|----|
+    
+    se novo_n1 > novo_n2
+    inicio
+        -1
+    fim
+    ou se novo_n1 < novo_n2
+    inicio
+        1
+    fim
+    senão
+    inicio
+        0
+    fim
+fim
+
+
+/*
+1/8 + 5/8 = 3/4
+2/10 + 3/10 = 1/2
+1/5 + 3/10 = 1/2
+*/
+
+// Testes
+// f1 = nova_fracao(1, 8)
+// f2 = nova_fracao(5, 8)
+
+// f3 = nova_fracao(2, 10)
+// f4 = nova_fracao(3, 10)
+// f5 = nova_fracao(1, 5)
+
+// f6 = nova_fracao(1, 2)
+// f7 = nova_fracao(3, 2)
+
+// f8 = nova_fracao(3, 5)
+// f9 = nova_fracao(2, 3)
+
+// escreva(adiciona(f1, f2)) // 1/8 + 5/8
+// escreva(adiciona(f3, f4)) // 2/10 + 3/10
+// escreva(adiciona(f5, f4)) // 1/5 + 3/10
+// escreva(adiciona(f6, f7)) // 1/2 + 3/2
+
+// escreva(compara(f1, f2)) // 1/8 < 5/8 -> 1
+// escreva(compara(f2, f1)) // 5/8 > 1/8 -> -1
+// escreva(compara(f5, f5)) // 1/5 > 1/5 -> 0
+// escreva(compara(f3, f5)) // 2/10 > 1/5 -> 0
+// escreva(compara(f8, f9)) // 3/5 < 2/3 -> 1

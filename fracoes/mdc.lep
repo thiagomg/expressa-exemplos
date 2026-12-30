@@ -1,0 +1,66 @@
+/* 
+12 18 | 2 Sim
+ 6  9 | 2 Não
+ 3  9 | 3 Sim
+ 1  3 | 3 Não
+ 1  1 |
+2 x 3 = 6
+
+ 4  8 | 2 Sim
+ 2  4 | 2 Sim
+ 1  2 | 2 Não
+ 1  1 |
+2 x 2 = 4
+*/
+
+importe "basicas"
+
+mdc = funcao(a, b)
+inicio
+    primos = [
+        2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
+        43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97
+    ]
+    
+    resultados = []
+    idx = 0
+    
+    enquanto a > 1 ou b > 1
+    inicio
+        primo = primos[idx]
+        
+        a_div = divisivel(a, primo)
+        b_div = divisivel(b, primo)
+        
+        se a_div
+        inicio
+            a = a / primo
+        fim
+        
+        se b_div
+        inicio
+            b = b / primo
+        fim
+
+        // Caso os dois numeros sejam divisiveis pelo numero primo atual
+        // o numero primo será capturado
+        se a_div == verdadeiro e b_div == verdadeiro
+        inicio
+            resultados += [primo]
+        fim
+        
+        se a_div == falso e b_div == falso
+        inicio
+            idx = idx + 1
+        fim
+        
+    fim
+      
+    resultado = 1
+    para primo em resultados
+    inicio
+        resultado = resultado * primo
+    fim
+    
+    resultado
+fim

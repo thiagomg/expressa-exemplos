@@ -1,0 +1,61 @@
+importe "fracao"
+importe "tela"
+importe "util"
+
+leia_valor = funcao(txt)
+inicio
+    val = nada
+    enquanto verdadeiro
+    inicio
+        n = leia(txt)
+        val = como_valor(n) se_falhar erro
+        inicio
+            escreva("Erro:".pinte(:vermelho), erro)
+            continue
+        fim
+        pare
+    fim
+    val
+fim
+
+leia_operacao = funcao(txt)
+inicio
+    f = nada
+    enquanto verdadeiro
+    inicio
+        op = leia(txt)
+ 
+        f = como_operacao(op) se_falhar erro
+        inicio
+            escreva(erro)
+            continue
+        fim
+        
+        pare
+    fim
+    
+    f
+fim
+
+pergunta = funcao()
+inicio
+    escreva("Super Calculadora".pinte(:verde).negrito())
+
+    val1 = leia_valor("Primeiro número:")
+    val2 = leia_valor("Segundo número:")
+
+    f_op = leia_operacao("Operação (+, -, *, /):")
+    v = f_op(val1, val2)
+    
+    escreva("Resultado:", v)
+fim
+
+executa_programa = função()
+inicio
+    pergunta() se_falhar erro
+    inicio
+        escreva("Erro:".pinte(:vermelho), erro)
+    fim
+fim
+
+executa_programa()

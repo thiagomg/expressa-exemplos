@@ -1,0 +1,51 @@
+importe "fracao"
+
+como_valor = função(t)
+inicio
+    // Vamos verificar se é uma fração
+    itens = t.separe("/")
+    se itens.tamanho() == 1
+    inicio
+        // Numero comum
+        n = numero(t) se_falhar {
+            falhe(formate("{} não é um número válido", t))
+        }
+        
+        nova_fracao(n, 1)
+    fim
+    ou se itens.tamanho() == 2
+    inicio
+        // Fração
+        num = numero(itens[0]) se_falhar {
+            falhe(formate("{} não é um numerador válido", itens[0]))
+        }
+        den = numero(itens[1]) se_falhar {
+            falhe(formate("{} não é um denominador válido", itens[1]))
+        }
+        nova_fracao(num, den)
+    fim
+fim
+
+como_operacao = funcao(op)
+inicio
+    se op == "+"
+    inicio
+        adiciona
+    fim
+    ou se op == "-"
+    inicio
+        subtrai
+    fim
+    ou se op == "*" ou op == "x"
+    inicio
+        multiplica
+    fim
+    ou se op == "/"
+    inicio
+        divide
+    fim
+    senão
+    inicio
+        falhe(formate("Operação {} é inválida", op))
+    fim
+fim

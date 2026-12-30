@@ -1,0 +1,69 @@
+importe "tela"
+importe "util"
+
+é_operação = função(op)
+inicio
+    ["+", "-", "*", "x", "/"] contem op
+fim
+
+é_numero = função(n)
+inicio
+    // DICA: Mude aqui para suportar frações.
+    //       Existe uma função que transforma texto em frações
+    numero(n) se_falhar
+    inicio
+        retorne falso
+    fim
+    verdadeiro
+fim
+
+calcula = função(itens)
+inicio
+    pilha = []
+    
+    para i em 0..tamanho(itens)
+    inicio
+        item = itens[i]
+        
+        se item.tamanho() == 0
+        inicio
+            continue
+        fim
+        
+        se item.é_numero()
+        inicio
+            n = item.como_valor()
+            pilha += [n]
+        fim
+        ou se item.é_operação()
+        inicio
+            se tamanho(pilha) < 2
+            inicio
+                falhe("Operação inválida. Menos de dois valores antes da operação " + item)
+            fim
+            
+            t = tamanho(pilha)
+            v1 = pilha[t-2]
+            v2 = pilha[t-1]
+            // Removendo os dois últimos items da minha pilha
+            pilha = pilha[0..t-2]
+            
+            op = item.como_operacao()
+            v = op(v1, v2)
+            pilha += [v]
+        fim
+    fim
+    
+    pilha[0]
+fim
+
+execute = função()
+inicio
+    escreva("Super Hiper Calculadora em notação polonesa inversa".pinte(:verde).negrito())
+    escreva("Digite as operações separadas por espaço:")
+    txt = leia("~>")
+    resultado = calcula(txt.separe(" "))
+    escreva("Resultado:", resultado)
+fim
+
+execute()
