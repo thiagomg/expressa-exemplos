@@ -37,6 +37,8 @@ inicio
         fim
         ou se item.é_operação()
         inicio
+            op = item.como_operacao()
+            
             se tamanho(pilha) < 2
             inicio
                 falhe("Operação inválida. Menos de dois valores antes da operação " + item)
@@ -48,9 +50,12 @@ inicio
             // Removendo os dois últimos items da minha pilha
             pilha = pilha[0..t-2]
             
-            op = item.como_operacao()
             v = op(v1, v2)
             pilha += [v]
+        fim
+        senao
+        inicio
+            falhe("item inválido: " + item)
         fim
     fim
     
